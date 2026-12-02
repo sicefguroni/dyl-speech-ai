@@ -10,9 +10,9 @@
 
 ## 📖 Overview
 
-Dyl is not just a voice recorder, it is a **structured intelligence pipeline**. It bridge the gap between mobile data capture and server-side AI processing.
+Dyl is not just a voice recorder, it is a **structured intelligence pipeline**. It bridges the gap between mobile data capture and server-side AI processing.
 
-Users record raw audio via the mobile app (Expo), which is stream to a Next.js Edge API. The system uses Google's Gemin Multimodal LLM to listen to the audio and extract structured JSON data (Summary, Sentiment, Action Items, Tags) before saving it to a Vector Database (Supabase) for future retrieval.
+Users record raw audio via the mobile app (Expo), which is streamed to a Next.js Edge API. The system uses Google's Gemini multimodal LLM to listen to the audio and extract structured JSON data (Summary, Sentiment, Action Items, Tags) before saving it to a Vector Database (Supabase) for future retrieval.
 
 ## 🏗️ Architecture
 
@@ -57,7 +57,7 @@ graph TD
 
 **1. Installation**
 ```sh
-git clone https://github.com/your-username/dyl-speech-ai.git
+git clone https://github.com/sicefguroni/dyl-speech-ai.git
 cd dyl-speech-ai
 npm install
 ```
@@ -65,25 +65,25 @@ npm install
 **2. Environment Setup**
 Create `.env` files for both apps:
 `apps/next/.env.local`
-```ssh
+```sh
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_key
 ```
 `apps/expo/.env`
-```ssh
+```sh
 EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 ```
 `apps/python-worker/.env`
-```ssh
+```sh
 SUPABASE_URL=your_supabase_url
 SUPABASE_SERVICE_KEY=your_service_role_key
 ```
 
 **3. Running the system**
 **Start the Full Stack:**
-```ssh
+```sh
 # Terminal 1: Next.js
 cd apps/next
 yarn next
